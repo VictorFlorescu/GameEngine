@@ -108,6 +108,16 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/test_editorhost.cpp")
   )
 endif()
 
+# test_phase0_full: Phase 0 full stack smoke test
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/test_phase0_full.cpp")
+  add_executable(test_phase0_full tests/integration/test_phase0_full.cpp)
+  target_link_libraries(test_phase0_full PRIVATE Engine)
+  set_target_properties(test_phase0_full PROPERTIES
+    CXX_STANDARD 20
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
+  )
+endif()
+
 if(MSVC) # If using the VS compiler...
 	target_compile_definitions(Engine PUBLIC _CRT_SECURE_NO_WARNINGS)
 	#YOU CAN REMOVE THE CONSOLE WITH THIS LINE! YOU CAN EVEN DO AN IF PRODUCTION_BUILD TO REMOVE IT ONLY IN PRODUCTION BUILDS
