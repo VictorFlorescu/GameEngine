@@ -52,6 +52,32 @@ else()
 	)
 endif()
 
+# Phase 0: embed .NET 8 runtime (nethost + hostfxr) into Engine.dll
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/DotNetEmbedding.cmake")
+engine_enable_dotnet(Engine)
+
+# test_dnethost compiles DotNetHost directly (no window / Engine.dll needed)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/scripting/DotNetHost.cpp")
+  add_executable(test_dnethost
+    tests/scripting/test_dnethost.cpp
+    src/scripting/DotNetHost.cpp
+  )
+  target_include_directories(test_dnethost PRIVATE src include)
+  set_target_properties(test_dnethost PROPERTIES
+    CXX_STANDARD 20
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
+  )
+  file(GLOB _dotnet_test_dirs
+    "$ENV{ProgramFiles}/dotnet/packs/Microsoft.NETCore.App.Host.win-x64/8.0.*/runtimes/win-x64/native")
+  list(SORT _dotnet_test_dirs)
+  list(GET _dotnet_test_dirs -1 _dotnet_test_native)
+  target_include_directories(test_dnethost PRIVATE "${_dotnet_test_native}")
+  target_link_libraries(test_dnethost PRIVATE "${_dotnet_test_native}/nethost.lib")
+  add_custom_command(TARGET test_dnethost POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+      "${_dotnet_test_native}/nethost.dll" "$<TARGET_FILE_DIR:test_dnethost>/nethost.dll")
+endif()
+
 if(MSVC) # If using the VS compiler...
 	target_compile_definitions(Engine PUBLIC _CRT_SECURE_NO_WARNINGS)
 	#YOU CAN REMOVE THE CONSOLE WITH THIS LINE! YOU CAN EVEN DO AN IF PRODUCTION_BUILD TO REMOVE IT ONLY IN PRODUCTION BUILDS

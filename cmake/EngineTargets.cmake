@@ -10,13 +10,6 @@ file(GLOB_RECURSE ENGINE_SOURCES CONFIGURE_DEPENDS
   "${CMAKE_CURRENT_SOURCE_DIR}/src/capi/*.cpp"
 )
 
-if(ENGINE_SCRIPTING_ENABLED)
-  list(APPEND ENGINE_SOURCES
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/scripting/DotNetHost.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/scripting/Scripting.cpp"
-  )
-endif()
-
 # Engine.dll (shared library)
 add_library(Engine SHARED ${ENGINE_SOURCES})
 target_include_directories(Engine PUBLIC
