@@ -16,7 +16,7 @@ int main() {
 
     if (asmPath) {
         void* initFn = nullptr;
-        ok = host.LoadAssemblyAndGetFunction(asmPath, L"Game.GameEntry", L"Initialize", &initFn);
+        ok = host.LoadAssemblyAndGetFunction(asmPath, L"Game.GameEntry, Game", L"Initialize", &initFn);
         assert(ok && "LoadAssemblyAndGetFunction failed");
         assert(initFn != nullptr);
         using InitFn = void(*)();

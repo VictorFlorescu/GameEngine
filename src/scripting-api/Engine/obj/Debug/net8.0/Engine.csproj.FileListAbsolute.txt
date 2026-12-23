@@ -1,0 +1,16 @@
+C:\dev\GameEngine\src\scripting-api\Engine\bin\Debug\net8.0\EngineApi.deps.json
+C:\dev\GameEngine\src\scripting-api\Engine\bin\Debug\net8.0\EngineApi.dll
+C:\dev\GameEngine\src\scripting-api\Engine\bin\Debug\net8.0\EngineApi.pdb
+C:\dev\GameEngine\src\scripting-api\Engine\obj\Debug\net8.0\Engine.GeneratedMSBuildEditorConfig.editorconfig
+C:\dev\GameEngine\src\scripting-api\Engine\obj\Debug\net8.0\Engine.AssemblyInfoInputs.cache
+C:\dev\GameEngine\src\scripting-api\Engine\obj\Debug\net8.0\Engine.AssemblyInfo.cs
+C:\dev\GameEngine\src\scripting-api\Engine\obj\Debug\net8.0\Engine.csproj.CoreCompileInputs.cache
+C:\dev\GameEngine\src\scripting-api\Engine\obj\Debug\net8.0\Engine.sourcelink.json
+C:\dev\GameEngine\src\scripting-api\Engine\obj\Debug\net8.0\EngineApi.dll
+C:\dev\GameEngine\src\scripting-api\Engine\obj\Debug\net8.0\refint\EngineApi.dll
+C:\dev\GameEngine\src\scripting-api\Engine\obj\Debug\net8.0\EngineApi.pdb
+C:\dev\GameEngine\src\scripting-api\Engine\obj\Debug\net8.0\ref\EngineApi.dll
+C:\dev\GameEngine\src\scripting-api\Engine\obj\Debug\net8.0\Engine.csproj.Up2Date
+C:\dev\GameEngine\build\bin\Debug\EngineApi.deps.json
+C:\dev\GameEngine\build\bin\Debug\EngineApi.dll
+C:\dev\GameEngine\build\bin\Debug\EngineApi.pdb
