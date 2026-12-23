@@ -1,0 +1,55 @@
+# .github/workflows/phase0.yml
+name: Phase 0 - Foundation
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+env:
+  DOTNET_VERSION: '8.0.x'
+  CMAKE_VERSION: '3.16'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ env.DOTNET_VERSION }}
+
+    - name: Setup CMake
+      uses: jwlawson/actions-setup-cmake@v2
+      with:
+        cmake-version: ${{ env.CMAKE_VERSION }}
+
+    - name: Configure CMake
+      run: cmake -B build -DCMAKE_BUILD_TYPE=Debug
+
+    - name: Build Engine.dll + GameHost.exe + EditorHost.exe
+      run: cmake --build build --config Debug --parallel
+
+    - name: Build Game.dll (C#)
+      run: dotnet build src/scripting-api/Game.csproj -c Debug -o build/bin/Debug/
+
+    - name: Run C++ Layout Test
+      run: build/bin/Debug/test_layout_cpp.exe
+
+    - name: Run C# Layout Test
+      run: dotnet run --project tests/marshaling/test_layout.csproj
+
+    - name: Run Phase 0 Full Integration Test
+      run: build/bin/Debug/test_phase0_full.exe
+
+    - name: Upload Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: phase0-binaries
+        path: build/bin/Debug/
+        retention-days: 7
