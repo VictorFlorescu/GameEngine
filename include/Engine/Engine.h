@@ -20,6 +20,7 @@ ENGINE_API void Engine_Shutdown();
 ENGINE_API void Engine_Tick(float deltaTime);
 ENGINE_API bool Engine_IsRunning();
 ENGINE_API float Engine_GetFrameTime();
+ENGINE_API void Engine_SetTargetFPS(int fps);
 
 #ifdef __cplusplus
 }
