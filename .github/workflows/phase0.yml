@@ -9,7 +9,7 @@ on:
 
 env:
   DOTNET_VERSION: '8.0.x'
-  CMAKE_VERSION: '3.31.6'
+  CMAKE_VERSION: '4.4.4'
 
 jobs:
   build-windows:
@@ -30,7 +30,7 @@ jobs:
         cmake-version: ${{ env.CMAKE_VERSION }}
 
     - name: Configure CMake
-      run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Debug
+      run: cmake -B build -DCMAKE_BUILD_TYPE=Debug
 
     - name: Build Engine.dll + GameHost.exe + EditorHost.exe
       run: cmake --build build --config Debug --parallel
