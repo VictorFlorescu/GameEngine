@@ -1,4 +1,5 @@
 #include <Engine/Engine.h>
+#include <Engine/Scripting.h>
 #include <iostream>
 
 int main(int argc, char** argv) {
@@ -13,11 +14,19 @@ int main(int argc, char** argv) {
         return 1;
     }
 
+    // Load scripts assembly
+    if (!Script_LoadAssembly("Game.dll")) {
+        std::cerr << "Script_LoadAssembly failed (continuing without scripts)\n";
+    }
+
+    // Main loop
     while (Engine_IsRunning()) {
         float dt = Engine_GetFrameTime();
         Engine_Tick(dt);
+        Script_Update(dt);
     }
 
+    Script_UnloadAssembly();
     Engine_Shutdown();
     return 0;
 }

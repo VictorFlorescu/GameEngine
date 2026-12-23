@@ -78,6 +78,16 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/scripting/DotNetHost.cpp")
       "${_dotnet_test_native}/nethost.dll" "$<TARGET_FILE_DIR:test_dnethost>/nethost.dll")
 endif()
 
+# test_gamehost: GameHost -> DotNetHost -> Game.dll integration test
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/test_gamehost.cpp")
+  add_executable(test_gamehost tests/integration/test_gamehost.cpp)
+  target_link_libraries(test_gamehost PRIVATE Engine)
+  set_target_properties(test_gamehost PROPERTIES
+    CXX_STANDARD 20
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
+  )
+endif()
+
 if(MSVC) # If using the VS compiler...
 	target_compile_definitions(Engine PUBLIC _CRT_SECURE_NO_WARNINGS)
 	#YOU CAN REMOVE THE CONSOLE WITH THIS LINE! YOU CAN EVEN DO AN IF PRODUCTION_BUILD TO REMOVE IT ONLY IN PRODUCTION BUILDS
