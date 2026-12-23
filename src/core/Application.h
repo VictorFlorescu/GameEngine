@@ -25,8 +25,18 @@ public:
 	explicit Application(AppConfig config = {});
 	virtual ~Application();
 
+	// Process-wide engine instance (set by constructor)
+	static Application& Get();
+
 	// Call this from main() - blocks until the window closes
 	void Run();
+
+	// Lifecycle pieces exposed for C API hosts (Engine_Init/Tick/Shutdown)
+	void Init();
+	void Shutdown();
+	void Tick(float deltaTime);
+	bool IsRunning();
+	float GetFrameTime();
 
 	Registry& GetRegistry() { return m_registry; }
 	SceneManager& GetSceneManager() { return m_sceneManager; }
@@ -39,9 +49,6 @@ protected:
 	virtual void OnStop() {}
 
 private:
-	void Init();
-	void Shutdown();
-	void Tick(float deltaTime);
 	void DrawEntityInspector();
 
 	AppConfig m_config;

@@ -3,14 +3,17 @@
 #include "imgui.h"
 #include "rlImGui.h"
 
-Application::Application(AppConfig config) : m_config(config) {}
-Application::~Application() {}
+static Application* s_instance = nullptr;
+
+Application::Application(AppConfig config) : m_config(config) { s_instance = this; }
+Application::~Application() { if (s_instance == this) s_instance = nullptr; }
+
+Application& Application::Get() { return *s_instance; }
 
 void Application::Run()
 {
 	Init();
 	OnStart();
-	m_running = true;
 
 	while (m_running && !WindowShouldClose())
 	{
@@ -38,14 +41,27 @@ void Application::Init()
 	m_audio = AudioSystem(&m_registry, &m_assets);
 	m_animation = AnimationSystem(&m_registry);
 	m_particles = ParticleSystem(&m_registry);
+
+	m_running = true;
 }
 
 void Application::Shutdown()
 {
+	m_running = false;
 	m_assets.UnloadAll();
 	rlImGuiShutdown();
 	CloseAudioDevice();
 	CloseWindow();
+}
+
+bool Application::IsRunning()
+{
+	return m_running && !WindowShouldClose();
+}
+
+float Application::GetFrameTime()
+{
+	return ::GetFrameTime();
 }
 
 void Application::Tick(float deltaTime)
