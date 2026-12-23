@@ -88,6 +88,16 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/test_gamehost.cpp")
   )
 endif()
 
+# test_layout_cpp: C++ half of blittable struct layout verification
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/marshaling/test_layout.cpp")
+  add_executable(test_layout_cpp tests/marshaling/test_layout.cpp)
+  target_include_directories(test_layout_cpp PRIVATE include)
+  set_target_properties(test_layout_cpp PROPERTIES
+    CXX_STANDARD 20
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
+  )
+endif()
+
 if(MSVC) # If using the VS compiler...
 	target_compile_definitions(Engine PUBLIC _CRT_SECURE_NO_WARNINGS)
 	#YOU CAN REMOVE THE CONSOLE WITH THIS LINE! YOU CAN EVEN DO AN IF PRODUCTION_BUILD TO REMOVE IT ONLY IN PRODUCTION BUILDS

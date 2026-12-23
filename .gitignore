@@ -10,4 +10,4 @@ Makefile
 /TODO.txt
 
 src/scripting-api/**/obj/
-tests/scripting/obj/
+tests/**/obj/

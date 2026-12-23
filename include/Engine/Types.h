@@ -1,6 +1,7 @@
 #pragma once
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 #ifdef _WIN32
   #ifdef ENGINE_EXPORTS
@@ -53,4 +54,21 @@ typedef struct Rect { float x, y, w, h; } Rect;
 
 #ifdef __cplusplus
 }
+#endif
+
+// Compile-time layout verification (must match Engine/Components.cs)
+#if defined(__cplusplus)
+static_assert(sizeof(Vec3) == 12, "Vec3 layout changed");
+static_assert(sizeof(Quat) == 16, "Quat layout changed");
+static_assert(sizeof(Transform3D) == 40, "Transform3D layout changed");
+static_assert(offsetof(Transform3D, position) == 0, "Transform3D.position offset");
+static_assert(offsetof(Transform3D, rotation) == 12, "Transform3D.rotation offset");
+static_assert(offsetof(Transform3D, scale) == 28, "Transform3D.scale offset");
+#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+_Static_assert(sizeof(Vec3) == 12, "Vec3 layout changed");
+_Static_assert(sizeof(Quat) == 16, "Quat layout changed");
+_Static_assert(sizeof(Transform3D) == 40, "Transform3D layout changed");
+_Static_assert(offsetof(Transform3D, position) == 0, "Transform3D.position offset");
+_Static_assert(offsetof(Transform3D, rotation) == 12, "Transform3D.rotation offset");
+_Static_assert(offsetof(Transform3D, scale) == 28, "Transform3D.scale offset");
 #endif
