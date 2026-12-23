@@ -1,0 +1,10 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0"
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {}
+  },
+  "libraries": {}
+}
