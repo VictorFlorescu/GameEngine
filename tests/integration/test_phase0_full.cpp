@@ -31,6 +31,17 @@ int main() {
     Entity_Destroy(e);
     std::cout << "[PASS] Entity_Destroy\n";
 
+    // Stale handle after destroy must be rejected, not alias a recycled slot
+    assert(Entity_Add(e, 2) == nullptr);
+    assert(Entity_Get(e, 2) == nullptr);
+    assert(!Entity_Has(e, 2));
+    Entity_Remove(e, 2);
+    EngineEntity e2 = Entity_Create();
+    assert(e2 != 0 && e2 != e);
+    Entity_Destroy(e2);
+    assert(Entity_Get(e2, 2) == nullptr);
+    std::cout << "[PASS] Stale handles rejected\n";
+
     // 3. Load Game.dll
     assert(Script_LoadAssembly("Game.dll"));
     std::cout << "[PASS] Script_LoadAssembly(Game.dll)\n";

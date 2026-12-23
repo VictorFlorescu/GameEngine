@@ -6,5 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/scripting-api/Engine/Engine.csproj" />
+    <Compile Remove="NullComponentTest.cs" />
   </ItemGroup>
 </Project>

@@ -44,6 +44,9 @@ jobs:
     - name: Run C# Layout Test
       run: dotnet run --project tests/marshaling/test_layout.csproj
 
+    - name: Run C# Null Component Test
+      run: dotnet run --project tests/scripting/test_engineapi_nulls.csproj
+
     - name: Run Phase 0 Full Integration Test
       run: build/bin/Debug/test_phase0_full.exe
 

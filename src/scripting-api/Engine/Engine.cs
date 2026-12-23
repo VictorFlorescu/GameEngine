@@ -72,12 +72,14 @@ namespace Engine {
         public static unsafe ref T AddComponent<T>(Entity e) where T : unmanaged {
             uint typeId = ComponentTypeId<T>.Value;
             IntPtr ptr = Native.Entity_Add(e, typeId);
+            if (ptr == IntPtr.Zero) throw new InvalidOperationException($"Entity {e.Value} could not add component {typeof(T).Name}");
             return ref Unsafe.AsRef<T>(ptr.ToPointer());
         }
 
         public static unsafe ref T GetComponent<T>(Entity e) where T : unmanaged {
             uint typeId = ComponentTypeId<T>.Value;
             IntPtr ptr = Native.Entity_Get(e, typeId);
+            if (ptr == IntPtr.Zero) throw new InvalidOperationException($"Entity {e.Value} has no component {typeof(T).Name}");
             return ref Unsafe.AsRef<T>(ptr.ToPointer());
         }
 
