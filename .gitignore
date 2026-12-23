@@ -8,3 +8,6 @@ Makefile
 /GameEngine.zip
 /.claude
 /TODO.txt
+
+src/scripting-api/**/obj/
+tests/scripting/obj/
