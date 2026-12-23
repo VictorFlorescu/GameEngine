@@ -3,6 +3,7 @@
 #include <coreclr_delegates.h>
 #include <hostfxr.h>
 #include <iostream>
+#include <filesystem>
 
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
@@ -72,8 +73,9 @@ bool DotNetHost::LoadAssemblyAndGetFunction(const wchar_t* assemblyPath,
                                             const wchar_t* methodName,
                                             void** functionPointer) {
     if (!m_loadAssemblyFunc) return false;
-    int rc = m_loadAssemblyFunc(assemblyPath, typeName, methodName,
-                                nullptr /* default static-method delegate */, nullptr, functionPointer);
+    std::wstring fullPath = std::filesystem::absolute(assemblyPath).wstring();
+    int rc = m_loadAssemblyFunc(fullPath.c_str(), typeName, methodName,
+                                UNMANAGEDCALLERSONLY_METHOD, nullptr, functionPointer);
     if (rc != 0) {
         std::wcerr << L"LoadAssemblyAndGetFunction failed: " << rc << L" for " << methodName << L"\n";
         return false;
